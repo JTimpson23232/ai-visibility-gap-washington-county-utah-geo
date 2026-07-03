@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jtimpson23232.github.io/ai-visibility-gap-washington-county-utah-geo/sitemap.xml
