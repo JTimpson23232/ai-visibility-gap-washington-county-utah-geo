@@ -73,6 +73,17 @@ const groups = [
     ],
   },
   {
+    t: "Round Two: what would you change?",
+    n: "Every person answers the first one. This is the beat that turns recognising a problem into deciding to do something differently, and it is worth more than the rest of the list put together.",
+    q: [
+      "One thing you would do differently if we started this over right now. Be specific. Not “communicate better.”",
+      "Who would you have asked something, and what exactly would you have asked them?",
+      "What is the thing your village had the whole time and never used?",
+      "What did you decide about somebody today that turned out to be their card and not them?",
+      "What would have had to be true for the quietest person here to be heard on Day One instead of Day Three?",
+    ],
+  },
+  {
     t: "Belonging: who is here",
     n: "Land the session here. These are the ones worth leaving unfinished.",
     q: [

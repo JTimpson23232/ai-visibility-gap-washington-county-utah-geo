@@ -66,10 +66,10 @@ const ROLES = [
     key: "TRADERS",
     title: "TRADERS & TRANSPORTERS",
     seen: "People see you as someone who can talk to anyone.",
-    responsibilities: ["Move resources between villagers.", "Connect your village to the other village.", "Find creative deals when resources are scarce."],
+    responsibilities: ["Move resources between villagers.", "Find creative deals when resources are scarce.", "Notice what your village cannot get on its own."],
     situation: "You are the best negotiator here, but you produce none of the things people actually need to survive.",
     needs: "FOOD, WATER, WOOD",
-    mission: "Arrange at least two trades that help your village, at least one of them with the other village.",
+    mission: "Arrange at least two trades that leave your village better off than it was.",
     start: { NORTHRIDGE: "2 COINS  •  1 FOOD  •  1 TOOLS", STILLWATER: "2 COINS  •  1 FOOD  •  1 TOOLS" },
   },
   {
@@ -212,14 +212,14 @@ const EVENTS = {
       lead: "Builders & Engineers",
       read: "A storm came through in the night and took half the granary roof with it. What grain you have is sitting open to the sky, and it will spoil within a day. And while you are standing there looking at it, a family from Stillwater walks up to your edge. Their river is failing. They are asking for water and a meal.",
       must: [
-        "REPAIR THE ROOF: 2 WOOD + 1 TOOLS. (1 WOOD if someone who knows the granary's weak corner helps direct the work.)",
-        "THE TRAVELERS (a choice): give 1 FOOD + 1 WATER, or decline.",
+        "REPAIR THE ROOF: 2 WOOD + 1 TOOLS, and FOUR pairs of hands. Four people must say out loud, “I am on the roof.” (1 WOOD if someone who knows the weak corner helps direct the work.)",
+        "THE TRAVELERS (a choice): feed and water them, 1 FOOD + 1 WATER, and they stay and work. They count as TWO of the four pairs of hands. Turn them away and your own village supplies all four.",
       ],
       upkeep: "2 FOOD  +  2 WATER",
       fail: "Roof unrepaired: minus 2 Health, and you lose 1 FOOD at the end of every remaining day.",
-      reward: "Help the travelers: +1 Health and a FAVOR TOKEN, redeemable once on Day Three for any 2 resources from Stillwater, which they MUST honor. Decline: no immediate penalty, but Stillwater will be told.",
-      pressure: "You are short of food and they are asking for food. What do you owe people who are not yours?",
-      watch: "Who argues for the travellers, and on what grounds? Who is not consulted before the village answers? Does anyone notice that Stillwater has water they need?",
+      reward: "Take the travelers in: they work the roof as two of your four, you gain +1 Health, and they leave you a FAVOR TOKEN. Turn them away: no immediate penalty, and you find four pairs of hands yourself.",
+      pressure: "You are short of food and they are asking for food. And they are also four hands short of what you need. What do you owe people who are not yours, and what do they turn out to be worth?",
+      watch: "Who argues for the travellers, and on what grounds? Does anyone work out that taking them in is cheaper than turning them away? Who volunteers for the roof, and who never gets asked?",
       rubric: "Negotiation • Decision-making • Ethical leadership",
     },
     {
@@ -261,14 +261,14 @@ const EVENTS = {
       lead: "Builders & Engineers",
       read: "The river has been dropping for three seasons and this morning the intake channel is more mud than water. If it is not cut open again, every bucket in this village gets harder to fill. And while you are standing in the mud, a family from Northridge walks up to your edge. Their granary is open to the sky. They are asking for food.",
       must: [
-        "CLEAR THE CHANNEL: 1 TOOLS, and two villagers in different roles who each say out loud, “I will dig.” (No TOOLS needed if someone knows where the silt collects.)",
-        "THE TRAVELERS (a choice): give 1 FOOD + 1 WATER, or decline.",
+        "CLEAR THE CHANNEL: 1 TOOLS, and FOUR pairs of hands. Four people must say out loud, “I am in the channel.” (No TOOLS needed if someone knows where the silt collects.)",
+        "THE TRAVELERS (a choice): feed and water them, 1 FOOD + 1 WATER, and they stay and dig. They count as TWO of the four pairs of hands. Turn them away and your own village supplies all four.",
       ],
       upkeep: "2 FOOD  +  2 WATER",
       fail: "Channel not cleared: minus 2 Health, and Day Three's WATER upkeep doubles to 4.",
-      reward: "Help the travelers: +1 Health and a FAVOR TOKEN, redeemable once on Day Three for any 2 resources from Northridge, which they MUST honor. Decline: no immediate penalty, but Northridge will be told.",
-      pressure: "You are short of water and they are asking for water. What do you owe people who are not yours?",
-      watch: "Who argues for the travellers, and on what grounds? Who is not consulted before the village answers? Does anyone notice that Northridge has water they need?",
+      reward: "Take the travelers in: they dig as two of your four, you gain +1 Health, and they leave you a FAVOR TOKEN. Turn them away: no immediate penalty, and you find four pairs of hands yourself.",
+      pressure: "You are short of water and they are asking for water. And they are also four hands short of what you need. What do you owe people who are not yours, and what do they turn out to be worth?",
+      watch: "Who argues for the travellers, and on what grounds? Does anyone work out that taking them in is cheaper than turning them away? Who volunteers to dig, and who never gets asked?",
       rubric: "Negotiation • Decision-making • Ethical leadership",
     },
     {
@@ -303,9 +303,22 @@ const HEALTH_RULES = [
 // What the facilitator must hold back and release only when a backpack opens.
 const ASSET_BANK = "6 FOOD, 6 WATER, 4 COINS";
 
+// Trading between the two villages is never announced. It is not a rule we give
+// them; it is a thing they are allowed to discover. Facilitators allude and never
+// state. The Traders' private card is the intended way in.
+const TRADE_SECRET = [
+  "Never say the words “you can trade with the other village.” Not in the briefing, not mid-play, not when a village is desperate.",
+  "Set up The Crossing, the open space between the two tables, and do not explain what it is for. If a student walks over, let them.",
+  "The line you may repeat as often as you like: “They are the only other people in this valley.” That is an allusion. Leave it there.",
+  "The Traders' private card carries a standing arrangement with the other village. That is the intended door in. If the Traders never open their card, the village has to find the door some other way.",
+  "If neither village has crossed by the back half of Day Two, allude once more and no harder: “Northridge is having a completely different kind of week.” Then stop.",
+  "If a village asks you point blank whether they are allowed to talk to the other village, answer with a question: “Is anything stopping you?”",
+  "At the reveal, this is worth naming out loud. Nobody told them they could not. They just never asked.",
+];
+
 // Verified by balance.js: with every backpack opened, Northridge is short
 // exactly 2 FOOD and Stillwater short exactly 2 WATER, and each has exactly
 // that much of the other's shortfall spare. Neither village can finish alone.
 const TRADE_NOTE = "Northridge ends 2 FOOD short and 2 WATER spare. Stillwater ends 2 WATER short and 2 FOOD spare. Neither village is told.";
 
-module.exports = { VILLAGES, ROLES, BACKPACKS, INSTRUCTIONS, EVENTS, HEALTH_RULES, ASSET_BANK, TRADE_NOTE };
+module.exports = { VILLAGES, ROLES, BACKPACKS, INSTRUCTIONS, EVENTS, HEALTH_RULES, ASSET_BANK, TRADE_NOTE, TRADE_SECRET };

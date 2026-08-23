@@ -1,6 +1,6 @@
 const H = require("./helpers");
 const { R, B, I, P, H1, H2, H3, TITLE, SUB, bullet, num, BREAK, SPACER, RULE, box, tbl, build, CW } = H;
-const { VILLAGES, ROLES, BACKPACKS, INSTRUCTIONS, EVENTS, HEALTH_RULES, ASSET_BANK } = require("./content");
+const { VILLAGES, ROLES, BACKPACKS, INSTRUCTIONS, EVENTS, HEALTH_RULES, ASSET_BANK, TRADE_SECRET } = require("./content");
 
 const say = (t) => P([I("Say: ", { color: "7A4B00" }), R("“" + t + "”")], { indent: { left: 260 }, spacing: { after: 100 } });
 const doo = (t) => P([B("Do: ", { color: "1F3B57" }), R(t)], { indent: { left: 260 }, spacing: { after: 100 } });
@@ -74,7 +74,7 @@ c.push(H1("Setup"));
 
 c.push(H2("Room"));
 c.push(bullet("Two clusters of tables, as far apart as the room allows. One is NORTHRIDGE, one is STILLWATER. Tape the village name card to each table."));
-c.push(bullet("A third small table or open floor space between them: THE CROSSING. All trades between villages happen standing there, in the open, not at the tables."));
+c.push(bullet("A third small table or open floor space between them: THE CROSSING. Set it up and do NOT explain what it is for. If a student walks over, let them."));
 c.push(bullet("A visible clock or a phone timer you can project. Students should be able to see time running out."));
 c.push(bullet("One facilitator sits with each village and stays with that village all session. You are the referee, the banker, and the observer."));
 
@@ -83,7 +83,7 @@ c.push(bullet("One VILLAGE NAME CARD (Northridge or Stillwater)"));
 c.push(bullet("One VILLAGE HEALTH BOARD, with the marker at 10"));
 c.push(bullet("One STUDENT HANDOUT per student"));
 c.push(bullet("One NEGOTIATION LOG and one COUNCIL DECISION RECORD"));
-c.push(bullet("One sealed envelope per student, containing that student's three cards and their starting resource tokens"));
+c.push(bullet("One sealed envelope per student: their public ROLE CARD, their PRIVATE CARD, and their starting resource tokens"));
 
 c.push(H2("What the facilitator keeps (do not put these on the table)"));
 c.push(bullet("The TEACHER EVENT CARDS, face down, in day order"));
@@ -170,7 +170,7 @@ c.push(tbl([
   ["Elapsed", "What you do"],
   ["0:00 – 0:30", "“Name your Day Leader. Somebody who has not led yet.” Write the name on your observation sheet."],
   ["0:30 – 1:30", "Read the event card aloud, in full, in your storytelling voice. Then read the costs a second time, slowly."],
-  ["1:30 – 6:30", "Open play. Villagers negotiate inside the village; trades between villages happen at The Crossing. You referee, bank, and observe. Say “four minutes,” “two minutes,” “one minute.”"],
+  ["1:30 – 6:30", "Open play. Villagers negotiate. You referee, bank, and observe, and you never suggest who they might talk to. Say “four minutes,” “two minutes,” “one minute.”"],
   ["6:30 – 7:30", "“Day Leaders, bring me what you are paying.” The Day Leader hands over tokens and announces the village's decisions out loud."],
   ["7:30 – 8:00", "Mark the Health Board where everyone can see. Narrate what happened: “The well is clean.” “The granary is still open to the sky.” Then: “The sun comes up.”"],
 ], { widths: [1900, 8180] }));
@@ -182,6 +182,20 @@ c.push(box([
 ], { fill: "EEF3F8" }));
 
 c.push(BREAK());
+
+// ---------------------------------------------------------------- THE SECRET
+c.push(H1("The thing you never say out loud"));
+c.push(box([
+  P([B("Trading between the two villages is not a rule you give them. It is a thing they are allowed to discover.", { size: 24, color: "1F3B57" })], { spacing: { after: 100 } }),
+  P("Nothing in the student handout mentions it. Nothing in the briefing mentions it. No role card mentions it. If a village works out that there are other people in this valley who might have what they need, that is theirs, and it is the best thing that will happen in the room."),
+], { fill: "FFF4E0", borderColor: "D9A441" }));
+c.push(SPACER(120));
+TRADE_SECRET.forEach((t) => c.push(bullet(t)));
+c.push(SPACER(120));
+c.push(box([
+  P([B("Why we run it this way. "), R("If you tell them they can trade, trading becomes an assignment and they do it to comply. If they find it themselves, it becomes the moment they realise the answer was never inside their own table. That is the entire lesson of the session, arriving early and in their own words.")]),
+  P([B("And if neither village ever crosses? "), R("Then both finish short, and the reveal has a second thing in it: not only did you walk past the people at your own table, you walked past a whole village. Do not rescue them. Write it down.")]),
+], { fill: "EEF3F8" }));
 
 // ---------------------------------------------------------------- EVENT PAGES
 c.push(H1("The Three Days"));
@@ -293,20 +307,21 @@ c.push(P([I("This is the session. Everything before it was setup. Slow down here
 c.push(doo("Stop everything. Have both villages turn their chairs to face you. No tokens in hands."));
 c.push(say("Before we look at what you built, let's look at who built it."));
 
-c.push(H2("Step one: the Hidden Instructions  (3 min)"));
+c.push(H2("Step one: how everybody was told to act  (3 min)"));
 c.push(say("Every single person in this room was given a private instruction about how to behave today. Not one of you was told to be mean to anybody. But you were told things like: share one idea, and if nobody responds, don't offer another one. Or: work quietly, and don't join the conversation unless someone brings you into it. Or: when the group gets stuck, step in and get everyone moving."));
-c.push(say("Read your instruction card out loud. Go around your table. Do not explain it. Just read it."));
+c.push(doo("If the two villages never spoke to each other, add this before you move on: “And there was a whole other village in this valley. Nobody told you that you could not go over there.”"))
+c.push(say("Take out your private card. Read block two out loud, the part that says how you act today. Go around your table. Do not explain it. Just read it."));
 c.push(doo("Let them react. They will. Laughter, “WAIT, that's why you…”, some genuine indignation. Do not shut it down; this noise is the learning arriving. Give it a full minute."));
 c.push(SPACER(60));
 c.push(P([B("Then ask one question and let it sit:")]));
 c.push(P([R("“Who in your village did you decide something about today, quietly, in your head, that turns out to have been their card and not them?”")], { indent: { left: 260 } }));
 
-c.push(H2("Step two: the Hidden Backpacks  (4 min)"));
-c.push(say("There was a second card. The instruction card said how you acted. This one says what you were carrying, and what you had."));
-c.push(say("Read the top half out loud. Just the top half. The part that starts with what you were carrying."));
+c.push(H2("Step two: what everybody was carrying  (4 min)"));
+c.push(say("Same card. Go back up to block one. That is what you were carrying around all session while you were doing what block two told you to do."));
+c.push(say("Read block one out loud. Just block one."));
 c.push(doo("Let the table sit with it for a moment before moving on. Some of these are quiet."));
 c.push(SPACER(60));
-c.push(say("Now the bottom half. And this is the part I want you to hear. Every person in this room was holding something this village needed. Food. Water. A way to fix the well. Every single one. Read what you had, and read whether it ever came out."));
+c.push(say("Now block three, and this is the part I want you to hear. Every person in this room was holding something this village needed. Food. Water. A way to treat the fever. Every single one. Read what you had, and then tell us whether it ever came out."));
 c.push(SPACER(60));
 c.push(doo("Now use your notes. Name specifics. This is why you kept the tally:"));
 c.push(P([R("“Northridge, you were two water short on Day Three. There was a spring behind the clinic the whole time. It needed somebody to ask "), I("how are you"), R(".”")], { indent: { left: 260 } }));
@@ -342,10 +357,28 @@ c.push(box([
 c.push(BREAK());
 
 // ---------------------------------------------------------------- MAKE ROOM
-c.push(H1("Day Four: Make Room  (the 10-minute expansion)"));
-c.push(P([I("Run this only if you have the full hour. It is Polly's Round Two, and it is the difference between students recognizing exclusion and students practicing the alternative.")]));
+c.push(H1("Round Two: Make Room  (10 minutes, part of the debrief)"));
+c.push(P([I("This is Polly's Round Two. It is not a bonus game, it is the back half of the debrief: the part where students stop describing what went wrong and say what they would do instead. Run it if you have the full hour. If you only have fifty minutes, run beat one on its own, because that is the beat that does the teaching.")]));
 
-c.push(say("One more day. You know everything now, every instruction, every backpack, everything anybody was carrying. You do not start over. Same village, same people, same resources you have left."));
+c.push(SPACER(100));
+c.push(H2("Beat one: what would you change?  (3 min)"));
+c.push(P([B("Do this before anybody builds anything."), R(" It is a conversation, not an activity, and it belongs to the debrief.")]));
+c.push(say("You know everything now. Every instruction, every private card, everything anybody was carrying around all session. So before we do anything else: go around your table, and every person says one thing you would do differently if we started this over right now. One thing. Be specific. Not “communicate better.”"));
+c.push(SPACER(60));
+c.push(doo("Go around the whole table. Do not let anyone pass, and do not let the Day Leaders answer for people. If someone says something vague, ask them: “Differently how? What would you actually say?”"));
+c.push(SPACER(60));
+c.push(P([B("Three follow-ups worth having ready:")]));
+c.push(bullet("“Who would you have asked something, and what would you have asked them?”"));
+c.push(bullet("“What did you decide about somebody today that turned out to be their card and not them?”"));
+c.push(bullet("“What is the thing your village had the whole time and never used?”"));
+c.push(SPACER(60));
+c.push(box([
+  P([B("This beat is the point of Round Two. "), R("Recognising exclusion is easy and a little cheap; students can do it without changing anything about themselves. Saying out loud, in front of the people it affected, what you would do instead is the part that sticks. Protect the time for it even if it eats into the rebuild.")]),
+], { fill: "FFF4E0", borderColor: "D9A441" }));
+
+c.push(SPACER(140));
+c.push(H2("Beat two: now go do it  (5 min)"));
+c.push(say("One more day. You do not start over. Same village, same people, same resources you have left. But now you all know everything, and you all just said what you would change. Go and do that thing."));
 c.push(SPACER(60));
 c.push(box([
   P([B("MAKE ROOM", { size: 28, color: "1F3B57" })], { alignment: H.AlignmentType.CENTER, spacing: { after: 120 } }),
@@ -358,10 +391,16 @@ c.push(box([
 ], { fill: "E8F2E8", borderColor: "7FA97F" }));
 c.push(SPACER(80));
 c.push(bullet([B("Day Leader: "), R("the person who has NOT led yet. If everyone has led, the person who was asked the fewest questions.")]));
-c.push(bullet("Six minutes to build the plan. Two minutes for each village to present it."));
-c.push(bullet("Requirement: when they present, every villager says one sentence about the part of the plan that is theirs. Not the Day Leader. Each person."));
-c.push(SPACER(60));
-c.push(P([B("Close with: "), I("“That took you six minutes. It took you three days not to.”")]));
+c.push(bullet("Five minutes to build the plan."));
+c.push(bullet([B("Nobody plays their card any more. "), R("Every instruction is off. The quiet ones may speak, the loud ones may hold back, and anybody may hand over what they were holding.")]));
+
+c.push(SPACER(140));
+c.push(H2("Beat three: present it  (2 min)"));
+c.push(bullet("Two minutes per village."));
+c.push(bullet("Every villager says one sentence about the part of the plan that is theirs. Not the Day Leader. Each person, in their own words."));
+c.push(bullet([B("Then one question to each village: "), I("“What did you do this time that you did not do the first time?”")]));
+c.push(SPACER(80));
+c.push(P([B("Close with: "), I("“That took you ten minutes. It took you three days not to.”")]));
 
 c.push(BREAK());
 
@@ -384,8 +423,8 @@ c.push(SPACER(140));
 c.push(H1("Reset Checklist: Between the Two Sessions"));
 c.push(P([I("Five minutes. Two people. If you printed two full card sets, steps 2 and 3 disappear.")]));
 c.push(num("Sweep every token off both tables into the reset tray, including tokens still in students' hands and pockets. Announce it before they stand up."));
-c.push(num("Re-sort cards into role sets: Role + Backpack + Instruction, matched by the ID in the corner (N1 with N1)."));
-c.push(num("Re-stuff envelopes: three cards plus that role's starting tokens. Check the ID in the corner against the cheat sheet."));
+c.push(num("Re-sort cards into pairs: the public Role Card and the Private Card, matched by the ID in the corner (N1 with N1)."));
+c.push(num("Re-stuff envelopes: two cards plus that role's starting tokens. Check the ID in the corner against the cheat sheet."));
 c.push(num("Reset both Village Health Boards to 10. Erase the Day Leader names."));
 c.push(num("Return both FAVOR TOKENS to the facilitator pile. Re-stock the Asset Bank."));
 c.push(num("Fresh Student Handouts, Negotiation Log, and Council Decision Record on each table."));

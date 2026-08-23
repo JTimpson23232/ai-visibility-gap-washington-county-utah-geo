@@ -13,6 +13,7 @@ Each file is provided as both `.docx` (editable) and `.pdf` (print-ready).
 | `3-Observation-and-Scoring-Sheet` | The six-skill rubric mapped to specific moments the game produces, plus a roster grid with the ASKED / WAS ASKED tally. |
 | `4-Debrief-and-Field-Guide` | Debrief questions grouped into four lanes, facilitator notes, and the one-page student Field Guide. |
 | `5-Student-Card-Assignment` | Planning sheet for pre-assigning each student their role, their personal problem, and what they secretly hold. Fill this in before Friday. |
+| `6-Campfire-Conversation-Cards` | Table cards for the 12:00 lunch session. Seven decks (easy start, belonging, being overlooked, fitting in, leadership and voice, how we talk, making room), plus facilitator guidance and a table rules card. |
 
 ## How the game works
 
@@ -28,12 +29,17 @@ Three mechanics carry the lesson:
 2. **Leadership rotates.** A new Day Leader every day, and nobody leads twice.
    A Day Leader cannot spend another person's resources without that person
    saying yes out loud.
-3. **The missing supplies are in the room.** Every student's Hidden Backpack
+3. **The missing supplies are in the room.** Every student's Private Card
    holds something the village needs. It is released only when another student
    asks them a real question. At the reveal, students find out exactly what
    they walked past.
 
-## The two design rules that make it work
+Each student gets exactly two cards: a **public Role Card**, and a **Private
+Card** with four numbered blocks (what you are carrying, how you act today,
+what you secretly have, what it comes out on). Everything one student needs is
+on one page.
+
+## Three design rules that make it work
 
 **Each village faces its own disaster.** The villages never deal with the same
 crisis at the same time. Northridge gets a sick herd, a storm-torn granary
@@ -45,6 +51,14 @@ village can mirror the other, so they have to actually talk.
 granary roof is weakest. A Healer has been drying willow bark. A Farmer holds
 seed grain back. A Teacher remembers the root cellar the village forgot. No
 one is carrying an arbitrary object that happens to be useful.
+
+**Trading between villages is never announced.** It is not a rule students are
+given, it is a thing they are allowed to discover. No handout, briefing, or
+role card mentions it. Facilitators allude ("they are the only other people in
+this valley") and never state. The Traders' private card carries a standing
+arrangement with the other village, and that is the intended way in. If a
+village finds the door themselves, the lesson arrives early and in their own
+words. If neither village ever crosses, the reveal gets a second beat.
 
 ## The arithmetic (facilitators only)
 
@@ -62,6 +76,12 @@ around 6. Both survive. The gap is the debrief.
 
 Run `node src/balance.js` after changing any number in `content.js` to confirm
 the trade still closes.
+
+**Round Two is part of the debrief, not a bonus round.** It runs in three
+beats: every student says one specific thing they would do differently, then
+the village rebuilds a plan where everyone can point at their own part, then
+each person presents theirs. Beat one is the one that does the teaching; run
+it even if there is no time for the rebuild.
 
 ## Other design decisions worth knowing
 
@@ -86,9 +106,13 @@ the trade still closes.
 - Print **two complete card sets**, one per session. Only five minutes sit
   between the two groups, which is not enough time to re-sort 22 envelopes.
 - Pre-stuff one envelope per student: three cards with matching IDs (N1 with
-  N1) plus that role's starting tokens from the cheat sheet.
+  N1) plus that role's starting tokens from the cheat sheet. Two cards per
+  student, not three.
 - Keep the two event decks separate. Northridge's facilitator holds the blue
   deck, Stillwater's holds the brown one.
+- Read the "thing you never say out loud" page in the run-of-show before the
+  day. Both facilitators need to be holding the same line on inter-village
+  trade or the secret leaks in the first five minutes.
 - Colour-code the resource tokens if you can. It speeds up trading and makes
   the table readable from the clipboard.
 - Roster guidance for 8 to 12 students per session is in the run-of-show; the
@@ -107,4 +131,5 @@ node src/doc2_printpack.js   2-Print-and-Cut-Pack.docx
 node src/doc3_observation.js 3-Observation-and-Scoring-Sheet.docx
 node src/doc4_debrief.js     4-Debrief-and-Field-Guide.docx
 node src/doc5_assignment.js  5-Student-Card-Assignment.docx
+node src/doc6_campfire.js    6-Campfire-Conversation-Cards.docx
 ```

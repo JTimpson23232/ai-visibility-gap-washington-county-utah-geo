@@ -10,7 +10,7 @@ c.push(SUB("The Village  •  2026 Leadership Academy  •  Fill this in before 
 
 c.push(box([
   P([B("What you are deciding here.", { size: 24, color: "1F3B57" })], { spacing: { after: 80 } }),
-  P("Each student gets three cards that share an ID: a public Role Card, a private Hidden Backpack (what they are carrying, and what they secretly hold), and a private Hidden Instruction (how they behave, and what has to happen before their backpack opens)."),
+  P("Each student gets two cards that share an ID: a public Role Card, and a Private Card that carries everything else on one page: what they are carrying, how they act today, what they secretly have, and what has to happen before it comes out."),
   P("Assigning these on purpose rather than at random is the single highest-leverage thing you can do before Friday. The right student in the right seat is what makes the reveal land."),
 ], { fill: "EEF3F8" }));
 
@@ -40,7 +40,7 @@ c.push(BREAK());
   c.push(P([I(v.short)], { spacing: { after: 40 } }));
   c.push(P([I("Group B session ______________________     Group A session ______________________")], { spacing: { after: 140 } }));
 
-  const rows = [["ID", "Role", "What they are carrying (their personal problem)", "What they secretly hold", "Student, Group B", "Student, Group A"]];
+  const rows = [["ID", "Role", "What they are carrying (their personal problem)", "What they secretly have", "Student, Group B", "Student, Group A"]];
   ROLES.forEach((role) => {
     const bp = BACKPACKS[vk][role.key];
     rows.push([
@@ -59,8 +59,8 @@ c.push(BREAK());
   }));
 
   c.push(SPACER(140));
-  c.push(H3("Which card opens which door"));
-  const unlockRows = [["ID", "How they behave all session", "Their backpack opens when"]];
+  c.push(H3("How each one plays, and what opens it"));
+  const unlockRows = [["ID", "How they act today (block 2 of their card)", "What it comes out on (block 4)"]];
   ROLES.forEach((role) => {
     const ins = INSTRUCTIONS[vk][role.key];
     unlockRows.push([ins.id, ins.act, ins.unlock]);
@@ -76,7 +76,7 @@ c.push(P([I("Once the table above is filled in, this is all that is left.")]));
 
 c.push(H2("Envelope prep, the night before"));
 c.push(num("One envelope per student. Write the student's name, the village, and the role on the outside."));
-c.push(num("Inside: the Role Card, the Hidden Backpack, and the Hidden Instruction, all sharing the same ID. Check the ID three times. A mismatched set breaks that student's whole arc."));
+c.push(num("Inside: the Role Card and the Private Card, both sharing the same ID. Check the ID twice. A mismatched pair breaks that student's whole arc."));
 c.push(num("Add that role's starting resource tokens, counted from the cheat sheet in the run-of-show."));
 c.push(num("Sort the envelopes into two piles by village, and keep the two sessions' piles completely separate."));
 

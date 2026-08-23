@@ -24,9 +24,8 @@ c.push(H2("What to print, and on what"));
 c.push(tbl([
   ["Pages", "What it is", "How many", "Notes"],
   ["3", "Village name cards", "1 of each per session", "Cardstock. Tape to the table."],
-  ["4 – 9", "Role cards", "1 per student", "Cardstock. Public. Students may show these."],
-  ["10 – 13", "Hidden Backpack cards", "1 per student", "Cardstock. PRIVATE. Match the ID to the role card."],
-  ["14 – 17", "Hidden Instruction cards", "1 per student", "Cardstock. PRIVATE. Match the ID."],
+  ["Role cards", "Role Cards", "1 per student", "Cardstock. Public. Students may show these."],
+  ["Private cards", "Private Cards", "1 per student", "Cardstock. PRIVATE. Carries their problem, how to act, what they hold, and what opens it. Match the ID to the role card."],
   ["Event cards", "Teacher Event Cards", "2 decks, one per village", "Northridge deck and Stillwater deck. Different disasters. Keep face down."],
   ["21", "Favor tokens", "2 per session", "Facilitator holds until earned."],
   ["22 – 23", "Village Health Boards", "1 per village", "Print at full size. A sheet protector and a dry-erase marker saves you the reset."],
@@ -39,7 +38,7 @@ c.push(tbl([
 c.push(SPACER(120));
 c.push(box([
   P([B("Colour-code the tokens if you can. "), R("Green FOOD, blue WATER, brown WOOD, white MEDICINE, grey TOOLS, yellow COINS. Nine-graders trade far faster when they can see across the table what somebody is holding, and so can you, from the clipboard.")]),
-  P([B("Envelope prep. "), R("One envelope per student. Write the village and role on the outside. Inside: three cards with matching IDs, plus that role's starting tokens counted from the cheat sheet.")]),
+  P([B("Envelope prep. "), R("One envelope per student. Write the village and role on the outside. Inside: two cards with matching IDs, the public Role Card and the Private Card, plus that role's starting tokens counted from the cheat sheet.")]),
 ], { fill: "EEF3F8" }));
 
 c.push(BREAK());
@@ -60,7 +59,7 @@ c.push(BREAK());
 
 // ------------------------------------------------------------- ROLE CARDS
 c.push(H1("Role Cards"));
-c.push(P([I("Public. Students may show these to anyone. Two per page, cut on the dashed line. The ID in the corner must match the student's Backpack and Instruction cards.")]));
+c.push(P([I("Public. Students may show these to anyone. Two per page, cut on the dashed line. The ID in the corner must match that student's Private Card.")]));
 c.push(BREAK());
 
 let roleCount = 0;
@@ -91,59 +90,42 @@ let roleCount = 0;
 
 c.push(BREAK());
 
-// ------------------------------------------------------------- BACKPACK CARDS
-c.push(H1("Hidden Backpack Cards"));
-c.push(P([I("PRIVATE. Students read these alone and do not show them to anyone. Cut on the dashed lines.")]));
+// ------------------------------------------------------------- PRIVATE CARDS
+c.push(H1("Private Cards"));
+c.push(P([I("One per student. PRIVATE: they read it alone and do not show it to anyone. Everything that student needs is on this one card, so nobody has to hold two secrets at once.")]));
 c.push(SPACER(60));
-c.push(box([P([B("Facilitator: "), R("the bottom half is a real resource. When the unlock condition on the student's Instruction card is met, the student comes to you and you hand over the tokens from the Asset Bank. Write down who asked them.")])], { fill: "FFF4E0", borderColor: "D9A441" }));
+c.push(box([
+  P([B("Facilitator: "), R("the third block is a real resource. When the condition in the fourth block is met, that student comes to you and you hand over the tokens from the Asset Bank. Write down who asked them.")]),
+  P([B("Safety rule, non-negotiable: "), R("no card here asks a student to reject, bully, embarrass, or exclude another student. Every instruction constrains only the person holding it. If you write extra cards, keep it that way.")]),
+], { fill: "FFF4E0", borderColor: "D9A441" }));
 c.push(BREAK());
 
-let bpCount = 0;
+let pcCount = 0;
 ["NORTHRIDGE", "STILLWATER"].forEach((vk) => {
   const v = VILLAGES[vk];
   ROLES.forEach((role) => {
     const bp = BACKPACKS[vk][role.key];
-    if (bpCount > 0) { if (bpCount % 3 === 0) c.push(BREAK()); else c.push(CUT()); }
-    bpCount++;
+    const ins = INSTRUCTIONS[vk][role.key];
+    if (pcCount > 0) { if (pcCount % 2 === 0) c.push(BREAK()); else c.push(CUT()); }
+    pcCount++;
     c.push(box([
       cardId(bp.id),
-      P([new TextRun({ text: "THE HIDDEN BACKPACK", bold: true, size: 26, color: "1F3B57" })], { spacing: { after: 20 } }),
-      P([new TextRun({ text: v.name + "  •  " + role.title, size: 18, color: "666666" })], { spacing: { after: 120 } }),
-      P([B("WHAT YOU ARE CARRYING", { color: "35597A" })], { spacing: { after: 30 } }),
-      P([I(bp.carry)], { spacing: { after: 120 } }),
-      P([B("WHAT YOU ALSO HAVE", { color: "35597A" })], { spacing: { after: 30 } }),
-      P(bp.asset, { spacing: { after: 100 } }),
-      box([P([B("Nobody knows about either of these. "), R("You will not bring them up on your own. Check your Instruction card for what has to happen first.")], { spacing: { after: 0 } })],
-        { fill: "FFFFFF", borderColor: "AAAAAA", width: 9400, size: 4 }),
-    ], { fill: v.fill, borderColor: v.color }));
-  });
-});
+      P([new TextRun({ text: "YOUR PRIVATE CARD", bold: true, size: 26, color: "1F3B57" })], { spacing: { after: 20 } }),
+      P([new TextRun({ text: v.name + "  •  " + role.title, size: 18, color: "666666" })], { spacing: { after: 140 } }),
 
-c.push(BREAK());
+      P([B("1.  WHAT YOU ARE CARRYING", { color: "35597A" })], { spacing: { after: 30 } }),
+      P([I(bp.carry)], { spacing: { after: 130 } }),
 
-// ------------------------------------------------------------- INSTRUCTION CARDS
-c.push(H1("Hidden Instruction Cards"));
-c.push(P([I("PRIVATE. This is how the student behaves today, and what has to happen before their Backpack opens.")]));
-c.push(SPACER(60));
-c.push(box([P([B("Safety rule, non-negotiable: "), R("no card here asks a student to reject, bully, embarrass, or exclude another student. Every instruction constrains only the person holding it. If you write extra cards, keep it that way.")])], { fill: "F3F0F7", borderColor: "9B8AB5" }));
-c.push(BREAK());
+      P([B("2.  HOW YOU ACT TODAY", { color: "35597A" })], { spacing: { after: 30 } }),
+      P(ins.act, { spacing: { after: 130 } }),
 
-let inCount = 0;
-["NORTHRIDGE", "STILLWATER"].forEach((vk) => {
-  const v = VILLAGES[vk];
-  ROLES.forEach((role) => {
-    const ins = INSTRUCTIONS[vk][role.key];
-    if (inCount > 0) { if (inCount % 3 === 0) c.push(BREAK()); else c.push(CUT()); }
-    inCount++;
-    c.push(box([
-      cardId(ins.id),
-      P([new TextRun({ text: "HIDDEN INSTRUCTION", bold: true, size: 26, color: "1F3B57" })], { spacing: { after: 20 } }),
-      P([new TextRun({ text: v.name + "  •  " + role.title, size: 18, color: "666666" })], { spacing: { after: 120 } }),
-      P([B("HOW YOU ACT TODAY", { color: "35597A" })], { spacing: { after: 30 } }),
-      P(ins.act, { spacing: { after: 120 } }),
-      P([B("WHEN YOUR BACKPACK OPENS", { color: "35597A" })], { spacing: { after: 30 } }),
-      P(ins.unlock, { spacing: { after: 100 } }),
-      box([P([B("Play this the whole session. "), R("It is your character today, not you. If it ever stops feeling okay, hand the card to your facilitator. Nothing breaks.")], { spacing: { after: 0 } })],
+      P([B("3.  WHAT YOU SECRETLY HAVE", { color: "35597A" })], { spacing: { after: 30 } }),
+      P(bp.asset, { spacing: { after: 130 } }),
+
+      P([B("4.  IT COMES OUT WHEN", { color: "35597A" })], { spacing: { after: 30 } }),
+      P(ins.unlock, { spacing: { after: 120 } }),
+
+      box([P([B("Do not show this card to anyone. "), R("Play it all session. It is your character today, not you. If it ever stops feeling okay, hand it to your facilitator. Nothing breaks.")], { spacing: { after: 0 } })],
         { fill: "FFFFFF", borderColor: "AAAAAA", width: 9400, size: 4 }),
     ], { fill: v.fill, borderColor: v.color }));
   });
@@ -298,7 +280,7 @@ c.push(P([R("You are one of the people who keeps a village alive. No one here ha
 c.push(H2("Your Mission"));
 c.push(num("Understand what your role needs, what it is good at, and what it cannot do alone."));
 c.push(num("Decide what you can trade, what you must protect, and what you will ask other people for."));
-c.push(num("Negotiate with people in your village, and with the other village."));
+c.push(num("Negotiate. Work out who has what you need, and what you can offer for it."));
 c.push(num("When something happens to the village, respond. You may not sit a day out."));
 c.push(num("Keep your Village Health as high as you can. You are not competing with the other village."));
 
@@ -326,12 +308,11 @@ c.push(BREAK());
 c.push(H2("Rules of the Village"));
 c.push(bullet("You may trade only resources you actually have."));
 c.push(bullet("You may promise future help, but promises are not automatically enforceable."));
-c.push(bullet("You may form alliances with anyone, inside or outside your village."));
+c.push(bullet("You may form alliances with anyone you can reach."));
 c.push(bullet("You may not take, hide, or destroy anyone else's resources."));
 c.push(bullet("Every person participates. One person may not do all the negotiating."));
 c.push(bullet("You may disagree with anyone. You may not insult, threaten, or shout over people."));
 c.push(bullet("You may ask questions before agreeing to a trade. You should."));
-c.push(bullet("Trades with the other village happen at The Crossing, and the Day Leader has to be there."));
 c.push(bullet("Your facilitator will introduce events that change the situation. You must adapt."));
 
 c.push(SPACER(120));
