@@ -9,7 +9,7 @@ Each file is provided as both `.docx` (editable) and `.pdf` (print-ready).
 | File | What it is |
 |---|---|
 | `1-Facilitator-Run-of-Show` | The master guide. Minute-by-minute timings, spoken scripts, both villages' disaster decks, the reveal, a cheat sheet with every number, contingencies, and the between-session reset checklist. |
-| `2-Print-and-Cut-Pack` | Everything physical: role cards, Hidden Backpack cards, Hidden Instruction cards, two separate event decks, resource tokens, Village Health Boards, student handout, council procedure, negotiation log. |
+| `2-Print-and-Cut-Pack` | Everything physical: public role cards, private cards, two separate event decks, resource tokens, Village Health Boards, student handout, council procedure, negotiation log. |
 | `3-Observation-and-Scoring-Sheet` | The six-skill rubric mapped to specific moments the game produces, plus a roster grid with the ASKED / WAS ASKED tally. |
 | `4-Debrief-and-Field-Guide` | Debrief questions grouped into four lanes, facilitator notes, and the one-page student Field Guide. |
 | `5-Student-Card-Assignment` | Planning sheet for pre-assigning each student their role, their personal problem, and what they secretly hold. Fill this in before Friday. |
@@ -105,9 +105,9 @@ it even if there is no time for the rebuild.
   highest-leverage prep step there is.
 - Print **two complete card sets**, one per session. Only five minutes sit
   between the two groups, which is not enough time to re-sort 22 envelopes.
-- Pre-stuff one envelope per student: three cards with matching IDs (N1 with
-  N1) plus that role's starting tokens from the cheat sheet. Two cards per
-  student, not three.
+- Pre-stuff one envelope per student: two cards with matching IDs (N1 with N1),
+  the public Role Card and the Private Card, plus that role's starting tokens
+  from the cheat sheet.
 - Keep the two event decks separate. Northridge's facilitator holds the blue
   deck, Stillwater's holds the brown one.
 - Read the "thing you never say out loud" page in the run-of-show before the
