@@ -11,7 +11,7 @@ Each file is provided as both `.docx` (editable) and `.pdf` (print-ready).
 | `1-Facilitator-Run-of-Show` | The master guide. Minute-by-minute timings, spoken scripts, both villages' disaster decks, the reveal, a cheat sheet with every number, contingencies, and the between-session reset checklist. |
 | `2-Print-and-Cut-Pack` | Everything physical: public role cards, private cards, two separate event decks, resource tokens, Village Health Boards, student handout, council procedure, negotiation log. |
 | `3-Observation-and-Scoring-Sheet` | The six-skill rubric mapped to specific moments the game produces, plus a roster grid with the ASKED / WAS ASKED tally. |
-| `4-Debrief-and-Field-Guide` | Debrief questions grouped into four lanes, facilitator notes, and the one-page student Field Guide. |
+| `4-Debrief-and-Field-Guide` | Debrief questions grouped into five lanes (including Round Two: what would you change), facilitator notes, and the one-page student Field Guide. |
 | `5-Student-Card-Assignment` | Planning sheet for pre-assigning each student their role, their personal problem, and what they secretly hold. Fill this in before Friday. |
 | `6-Campfire-Conversation-Cards` | Table cards for the 12:00 lunch session. Seven decks (easy start, belonging, being overlooked, fitting in, leadership and voice, how we talk, making room), plus facilitator guidance and a table rules card. |
 
@@ -62,7 +62,7 @@ words. If neither village ever crosses, the reveal gets a second beat.
 
 ## The arithmetic (facilitators only)
 
-Verified by `src/balance.js`. Even with **every** backpack opened:
+Verified by `src/balance.js`. Even with **every** private card opened:
 
 | | Northridge | Stillwater |
 |---|---|---|
@@ -95,9 +95,8 @@ it even if there is no time for the rebuild.
 - **Two of Polly's rules are preserved exactly.** Belonging is never mentioned
   before the reveal, students are never told to make sure everyone
   participates, and no card ever asks a student to reject, bully, embarrass or
-  exclude anyone. Every Hidden Instruction constrains only the student holding
-  it.
-- **No em dashes anywhere**, by request. `src/dedash` history covers the sweep.
+  exclude anyone. Every private card constrains only the student holding it.
+- **No em dashes anywhere**, by request.
 
 ## Before the day
 
